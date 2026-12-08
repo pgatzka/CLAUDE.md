@@ -24,16 +24,32 @@ bash install.sh
 The script asks for a target path:
 
 - Press Enter without typing anything to install at user level. The
-  files go into `~/.claude/`: `CLAUDE.md`, `instructions/` and
-  `settings.json`.
+  files go into `~/.claude/`: `CLAUDE.md`, `instructions/`,
+  `skills/` and `settings.json`.
 - Enter a project path to install into that project. `content/` is
-  mirrored into it: `CLAUDE.md`, `instructions/` and
-  `.claude/settings.json`. A leading `~` is expanded and missing
+  mirrored into it: `CLAUDE.md`, `instructions/`, `.claude/skills/`
+  and `.claude/settings.json`. A leading `~` is expanded and missing
   directories are created.
 
 The script never overwrites anything. If one of the files it would
 write already exists, it lists all conflicts, copies nothing and exits
 with code 1. Move or delete the listed files, then run it again.
+
+## Capture conventions
+
+With the setup installed, a project convention is captured in two
+ways:
+
+- Run `/convention` followed by a rough description, for example
+  `/convention test files sit next to the code they test`. Claude Code
+  asks questions until the rule is exact and shows the text before it
+  saves anything.
+- Claude Code offers to capture a convention after a task when you
+  corrected it, stated a standing rule, or decided between options.
+
+Each convention is saved as `.claude/conventions/<name>.md` in the
+project and imported by the project's `CLAUDE.md`, so it is loaded in
+every session in that project.
 
 ## Add or change instructions
 

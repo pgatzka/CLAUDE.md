@@ -30,6 +30,10 @@ the install commands.
   points at more specific files in a folder of the same name, the way
   `instructions/markdown.md` points at
   `instructions/markdown/project-docs.md`.
+- `content/.claude/skills/<name>/SKILL.md` holds a skill, which I run
+  as `/<name>`. An instruction file refers to a skill by its name,
+  never by its path, because the relative path from `instructions/` to
+  the skill differs between a user level and a project install.
 - Every path inside `content/` is relative to the file that contains
   it, because the files are installed in different locations.
   `content/CLAUDE.md` states this rule and must keep stating it.

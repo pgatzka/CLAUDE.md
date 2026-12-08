@@ -12,6 +12,7 @@ path from the directory of the file you are reading.
 @instructions/always/creating-project-docs.md
 @instructions/always/focused-inspection.md
 @instructions/always/no-git-repository.md
+@instructions/always/capturing-conventions.md
 
 ## Rules for specific work
 
