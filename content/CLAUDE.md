@@ -23,3 +23,4 @@ specific files; follow it in the same way.
 | When you are about to | Read first |
 | --- | --- |
 | Write or edit a Markdown file | `instructions/markdown.md` |
+| Work with git, including `.gitignore` or `.gitattributes` | `instructions/git.md` |
