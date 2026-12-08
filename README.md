@@ -25,11 +25,11 @@ The script asks for a target path:
 
 - Press Enter without typing anything to install at user level. The
   files go into `~/.claude/`: `CLAUDE.md`, `instructions/`,
-  `skills/` and `settings.json`.
+  `skills/`, `agents/` and `settings.json`.
 - Enter a project path to install into that project. `content/` is
-  mirrored into it: `CLAUDE.md`, `instructions/`, `.claude/skills/`
-  and `.claude/settings.json`. A leading `~` is expanded and missing
-  directories are created.
+  mirrored into it: `CLAUDE.md`, `instructions/`, `.claude/skills/`,
+  `.claude/agents/` and `.claude/settings.json`. A leading `~` is
+  expanded and missing directories are created.
 
 The script never overwrites anything. If one of the files it would
 write already exists, it lists all conflicts, copies nothing and exits

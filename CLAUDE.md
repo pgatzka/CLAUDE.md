@@ -34,6 +34,9 @@ the install commands.
   as `/<name>`. An instruction file refers to a skill by its name,
   never by its path, because the relative path from `instructions/` to
   the skill differs between a user level and a project install.
+- `content/.claude/agents/<name>.md` holds a subagent. An agent that
+  needs an MCP server declares it in its own `mcpServers` frontmatter,
+  so that it works after an install without further setup.
 - Every path inside `content/` is relative to the file that contains
   it, because the files are installed in different locations.
   `content/CLAUDE.md` states this rule and must keep stating it.
