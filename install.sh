@@ -64,15 +64,26 @@ contains() {
   return 1
 }
 
-# Check every path before anything is written: no target file may exist,
-# and no file may be in the way of a directory that has to be created.
+# Check every path before anything is written: a target file may only
+# exist if it is equal to the file to install, and no file may be in the
+# way of a directory that has to be created.
 conflicts=()
 new_dirs=()
-for dest in "${dests[@]}"; do
+copy_sources=()
+copy_dests=()
+unchanged=()
+for ((i = 0; i < ${#sources[@]}; i++)); do
+  dest="${dests[i]}"
   if [ -e "$dest" ] || [ -L "$dest" ]; then
-    conflicts+=("$dest")
+    if [ -f "$dest" ] && cmp -s "${sources[i]}" "$dest"; then
+      unchanged+=("$dest")
+    else
+      conflicts+=("$dest")
+    fi
     continue
   fi
+  copy_sources+=("${sources[i]}")
+  copy_dests+=("$dest")
   dir=$(dirname "$dest")
   missing=()
   while [ ! -e "$dir" ] && [ ! -L "$dir" ]; do
@@ -92,7 +103,7 @@ done
 
 if [ "${#conflicts[@]}" -gt 0 ]; then
   {
-    printf 'Nothing was installed. These paths already exist:\n'
+    printf 'Nothing was installed. These paths are in the way:\n'
     printf '  %s\n' "${conflicts[@]}"
   } >&2
   exit 1
@@ -121,11 +132,16 @@ for dir in ${new_dirs[@]+"${new_dirs[@]}"}; do
   created+=("$dir")
 done
 
-for ((i = 0; i < ${#sources[@]}; i++)); do
-  written+=("${dests[i]}")
-  cp "${sources[i]}" "${dests[i]}"
-  printf 'Installed %s\n' "${dests[i]}"
+for dest in ${unchanged[@]+"${unchanged[@]}"}; do
+  printf 'Unchanged %s\n' "$dest"
+done
+
+for ((i = 0; i < ${#copy_sources[@]}; i++)); do
+  written+=("${copy_dests[i]}")
+  cp "${copy_sources[i]}" "${copy_dests[i]}"
+  printf 'Installed %s\n' "${copy_dests[i]}"
 done
 
 finished=1
-printf 'Done: %s files installed in %s\n' "${#sources[@]}" "$root"
+printf 'Done: %s files installed, %s unchanged in %s\n' \
+  "${#copy_sources[@]}" "${#unchanged[@]}" "$root"

@@ -62,15 +62,27 @@ if ($duplicates.Count -gt 0) {
     Stop-Install ("several files map to the same target:`n" + ($duplicates -join "`n"))
 }
 
-# Check every path before anything is written: no target file may exist,
-# and no file may be in the way of a directory that has to be created.
+# Check every path before anything is written: a target file may only
+# exist if it is equal to the file to install, and no file may be in the
+# way of a directory that has to be created.
 $conflicts = @()
 $newDirs = @()
-foreach ($dest in $dests) {
+$copySources = @()
+$copyDests = @()
+$unchanged = @()
+for ($i = 0; $i -lt $sources.Count; $i++) {
+    $dest = $dests[$i]
     if (Test-Path -LiteralPath $dest) {
-        $conflicts += $dest
+        $equal = $false
+        if (Test-Path -LiteralPath $dest -PathType Leaf) {
+            $equal = (Get-FileHash -LiteralPath $sources[$i] -Algorithm SHA256).Hash -eq
+                (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash
+        }
+        if ($equal) { $unchanged += $dest } else { $conflicts += $dest }
         continue
     }
+    $copySources += $sources[$i]
+    $copyDests += $dest
     $dir = Split-Path -Parent $dest
     $missing = @()
     while ($dir -and -not (Test-Path -LiteralPath $dir)) {
@@ -87,7 +99,7 @@ foreach ($dest in $dests) {
 }
 
 if ($conflicts.Count -gt 0) {
-    [Console]::Error.WriteLine('Nothing was installed. These paths already exist:')
+    [Console]::Error.WriteLine('Nothing was installed. These paths are in the way:')
     foreach ($conflict in $conflicts) { [Console]::Error.WriteLine("  $conflict") }
     exit 1
 }
@@ -101,10 +113,11 @@ try {
         [IO.Directory]::CreateDirectory($dir) | Out-Null
         $created += $dir
     }
-    for ($i = 0; $i -lt $sources.Count; $i++) {
-        $written += $dests[$i]
-        [IO.File]::Copy($sources[$i], $dests[$i])
-        Write-Output "Installed $($dests[$i])"
+    foreach ($dest in $unchanged) { Write-Output "Unchanged $dest" }
+    for ($i = 0; $i -lt $copySources.Count; $i++) {
+        $written += $copyDests[$i]
+        [IO.File]::Copy($copySources[$i], $copyDests[$i])
+        Write-Output "Installed $($copyDests[$i])"
     }
     $finished = $true
 } catch {
@@ -122,4 +135,4 @@ try {
 }
 if (-not $finished) { exit 1 }
 
-Write-Output "Done: $($sources.Count) files installed in $root"
+Write-Output "Done: $($copySources.Count) files installed, $($unchanged.Count) unchanged in $root"

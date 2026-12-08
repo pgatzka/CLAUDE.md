@@ -31,9 +31,11 @@ The script asks for a target path:
   `.claude/agents/` and `.claude/settings.json`. A leading `~` is
   expanded and missing directories are created.
 
-The script never overwrites anything. If one of the files it would
-write already exists, it lists all conflicts, copies nothing and exits
-with code 1. Move or delete the listed files, then run it again.
+The script never overwrites anything. A file that already exists and
+is equal to the one to install is left as it is and reported as
+unchanged. If an existing file differs, the script lists all conflicts,
+copies nothing and exits with code 1. Move or delete the listed files,
+then run it again.
 
 ## Capture conventions
 
@@ -55,7 +57,7 @@ every session in that project.
 
 Edit the files under `content/` and run the installer again for each
 target. Because existing files are never overwritten, remove the
-installed copies from the target first.
+installed copies of the files you changed from the target first.
 
 A new instruction file also needs a pointer in its parent file:
 

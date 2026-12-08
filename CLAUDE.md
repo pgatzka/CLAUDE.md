@@ -69,6 +69,9 @@ never against the real home directory:
 tmp=$(mktemp -d)
 printf '%s\n' "$tmp/project" | bash install.sh
 printf '%s\n' "$tmp/project" | bash install.sh
+rm "$tmp/project/instructions/git.md"
+printf 'x\n' >> "$tmp/project/CLAUDE.md"
+printf '%s\n' "$tmp/project" | bash install.sh
 printf '\n' | HOME="$tmp/home" bash install.sh
 ```
 
@@ -76,12 +79,16 @@ printf '\n' | HOME="$tmp/home" bash install.sh
 $tmp = Join-Path $env:TEMP 'claude-setup-test'
 "$tmp\project" | powershell -NoProfile -File install.ps1
 "$tmp\project" | powershell -NoProfile -File install.ps1
+Remove-Item "$tmp\project\instructions\git.md"
+Add-Content "$tmp\project\CLAUDE.md" 'x'
+"$tmp\project" | powershell -NoProfile -File install.ps1
 $env:USERPROFILE = "$tmp\home"
 '' | powershell -NoProfile -File install.ps1
 ```
 
 Expected in both: the first run installs every file under `content/`,
-the second run lists every file as a conflict, exits with code 1 and
-changes nothing, and the last run fills `home/.claude/` with
-`settings.json` directly inside it. Run the PowerShell lines in a
+the second run reports every file as unchanged and installs nothing,
+the third run lists only the changed `CLAUDE.md` as a conflict, exits
+with code 1 and does not restore the removed `git.md`, and the last
+run fills `home/.claude/` with `settings.json` directly inside it. Run the PowerShell lines in a
 separate shell, because they change `USERPROFILE` for that shell.
