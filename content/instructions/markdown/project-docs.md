@@ -47,6 +47,19 @@ the current task, and update or remove outdated lines instead of
 appending new ones. Do not edit either file as a side effect of
 another task unless the change makes its content wrong.
 
+## No file trees or directory layouts
+
+Do not put a file tree, a directory layout or a list of the project's
+files into README.md or CLAUDE.md, whether as a code block, a list or a
+table. The layout changes often, and a copy of it in a document is
+wrong as soon as nobody updates it.
+
+When you need to know the layout, look at the real one with Glob or a
+directory listing. Do not rely on a description of it in a document,
+because that description may be outdated.
+
+Naming a single path is fine where an instruction needs it.
+
 ## If the file does not exist
 
 The rules for a missing README.md or CLAUDE.md are in

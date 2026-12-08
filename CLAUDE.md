@@ -2,7 +2,7 @@
 
 This repository holds my personal Claude Code setup and the two scripts
 that install it at user level or into a project. `README.md` describes
-the layout and the install commands.
+the install commands.
 
 ## The content directory is the product
 

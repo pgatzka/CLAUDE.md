@@ -4,24 +4,10 @@ My personal instructions and settings for Claude Code, with scripts
 that install the same setup on a new machine (user level) or into a
 single project.
 
-## Layout
-
-```text
-content/                  everything that gets installed
-  CLAUDE.md               entry point that Claude Code loads
-  instructions/always/    rules for every session
-  instructions/           rules for certain work, read on demand
-  .claude/settings.json   Claude Code settings
-install.sh                installer for macOS and Linux
-install.ps1               installer for Windows
-CLAUDE.md                 how Claude works on this repository
-```
-
-Nothing outside `content/` is copied to a target.
-
 ## Install
 
-Run the script for your system from the repository root.
+Run the script for your system from the repository root. Nothing
+outside `content/` is copied to a target.
 
 Windows:
 
