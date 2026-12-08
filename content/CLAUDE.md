@@ -10,6 +10,7 @@ path from the directory of the file you are reading.
 @instructions/always/verification.md
 @instructions/always/questions.md
 @instructions/always/creating-project-docs.md
+@instructions/always/focused-inspection.md
 
 ## Rules for specific work
 
